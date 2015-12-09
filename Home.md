@@ -6,3 +6,4 @@ _**
 **_随时可以翻出来参考的文章_**
 * [Ubuntu命令参考手册](https://github.com/shendl1978/blog/wiki/Ubuntu%E5%91%BD%E4%BB%A4%E5%8F%82%E8%80%83%E6%89%8B%E5%86%8C)
 * [最简单实现跨域的方法 使用nginx反向代理](https://github.com/shendl1978/blog/wiki/%E6%9C%80%E7%AE%80%E5%8D%95%E5%AE%9E%E7%8E%B0%E8%B7%A8%E5%9F%9F%E7%9A%84%E6%96%B9%E6%B3%95----%E4%BD%BF%E7%94%A8nginx%E5%8F%8D%E5%90%91%E4%BB%A3%E7%90%86)
+* [修改、重新生成和安装srpm源码包及deb包的方法](https://github.com/shendl1978/blog/wiki/%E4%BF%AE%E6%94%B9%E3%80%81%E9%87%8D%E6%96%B0%E7%94%9F%E6%88%90%E5%92%8C%E5%AE%89%E8%A3%85srpm%E6%BA%90%E7%A0%81%E5%8C%85%E5%8F%8Adeb%E5%8C%85%E7%9A%84%E6%96%B9%E6%B3%95)
