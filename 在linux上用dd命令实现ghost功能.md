@@ -26,7 +26,7 @@ g4l，还是太弱了，无法满足我的要求！
 
 进入Linux操作系统，打开命令行，执行如下命令：
 
-      `sudo  fdisk -u -l`
+`sudo  fdisk -u -l`
 可以查看所有磁盘上的所有分区的尺寸和布局情况。
 
 -u，让start和end中数字的单位是512字节，也就是一个sector扇区的大小。
@@ -63,15 +63,15 @@ UbuntuLive Cd和WindowsPE系统类似，是光盘/U盘引导的Ubuntu操作系�
 
 U盘启动，进入盘上的Ubuntu系统，打开命令行，执行：
 
-      `sudo  fdisk -u -l /dev/sda`
+`sudo  fdisk -u -l /dev/sda`
 
-       查看硬件的分区情况。
+查看硬件的分区情况。
 
 
 然后执行：
 
 
-    `dd   bs=512 count=[fdisk命令中最大的end数+1] if=/dev/sda of=/ghost.img`
+`dd   bs=512 count=[fdisk命令中最大的end数+1] if=/dev/sda of=/ghost.img`
 
 这样，就可以把我需要的分区数据全部copy到ghost.img文件中。镜像制作完成了！
 
