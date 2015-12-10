@@ -355,4 +355,4 @@ git submodule update   下载子模块的最新源代码到本地。
 如果一定要在子模块中修改代码，可以在子模块中新建一个分支，在该独立分支中开发，最后与项目代码进行分支合并或者子树合并。
 
 
-
+PS:本文pdf版本，可以在如下地址下载：[Git超级简明手册pdf版](http://download.csdn.net/detail/shendl/9343393)
