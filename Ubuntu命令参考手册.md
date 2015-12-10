@@ -1,20 +1,20 @@
-本文包括两个部分，
+# 本文包括两个部分，
 
-     第一部分是Ubuntu官网的Ubuntu命令技巧。 我添加、修改和补充了其中部分内容。
+第一部分是Ubuntu官网的Ubuntu命令技巧。 我添加、修改和补充了其中部分内容。
 
-     第二部分是我在Ubuntu上经常使用的其他常用命令。  会随时更新，以备大家查询。
+第二部分是我在Ubuntu上经常使用的其他常用命令。  会随时更新，以备大家查询。
 
-      Linux下常用的一些优秀软件，看我的另一篇文章《推荐一些Linux下常用的软件》http://blog.csdn.net/shendl/article/details/6173408
+Linux下常用的一些优秀软件，看我的另一篇文章《推荐一些Linux下常用的软件》http://blog.csdn.net/shendl/article/details/6173408
 
 
-参考资料
+# 参考资料
 
 Ubuntu12.04 桌面培训   http://people.ubuntu.com/~happyaron/udc-cn/lucid-html/index.html
 
 
 
-Ubuntu命令技巧
-前言
+# Ubuntu命令技巧
+## 前言
 
 下面的命令大都需要在控制台 /终端/shell 下输入。
 
@@ -27,18 +27,18 @@ Ubuntu命令技巧
 任何一个使用'sudo'作为前缀的命令都需要拥有管理员(或root)访问权限。所以你会被提示输入你自己的密码。
 
  
-安装升级
-查看软件xxx安装内容
+## 安装升级
+### 查看软件xxx安装内容
 
 dpkg -L xxx 
 
-查找软件库中的软件
+### 查找软件库中的软件
 
 apt-cache search 正则表达式
 或
 aptitude search 软件包
 
-显示系统安装包的统计信息
+### 显示系统安装包的统计信息
 
 apt-cache stats
 
