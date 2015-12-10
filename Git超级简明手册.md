@@ -72,7 +72,7 @@ https://github.com/explore
 	github上面有部署了很多开源项目和闭源项目。
 	github对于开源项目是免费的。对于闭源项目则是收费的。考虑到维护一个git服务器并在internet上可用的成本因素，把公司商业项目存放到github上也是划算的。
 
-
+![](https://raw.githubusercontent.com/shendl1978/blog/gh-pages/wiki/a.png)
 
 
 
@@ -92,9 +92,9 @@ https://github.com/explore
 	在gitlab上部署项目很简单。
 
 ### 在gitlab上新建一个git项目：
-
+![](https://raw.githubusercontent.com/shendl1978/blog/gh-pages/wiki/b.png)
 	提交请求后，就会告诉你接下来怎么办。
-
+![](https://raw.githubusercontent.com/shendl1978/blog/gh-pages/wiki/c.png)
  
 Command line instructions
 git config --global user.name "shendl"
@@ -123,9 +123,9 @@ http://gitlab.XXX.cn:80/shendl/test1.git
 
 ### 生成ssh key并添加到gitlab服务器上，免除每次都要输入密码的麻烦
 点击右侧的Profile Settings:
-
+![](https://raw.githubusercontent.com/shendl1978/blog/gh-pages/wiki/d.png)
 点击ssh key:
-
+![](https://raw.githubusercontent.com/shendl1978/blog/gh-pages/wiki/e.png)
 	可以添加ssh key到gitlab中。这样，你就不需要每次输入用户名和密码了。gitlab服务器会通过ssh key来认证用户。
 
 
@@ -155,7 +155,7 @@ If you are a project master or owner, you can add a deploy key in the project se
 You can't add the same deploy key twice with the 'New Deploy Key' option. If you want to add the same key to another project, please enable it in the list that says 'Deploy keys from projects available to you'. All the deploy keys of all the projects you have access to are available. This project access can happen through being a direct member of the project, or through a group. See def accessible_deploy_keys in app/models/user.rb for more information.
 
 ### 生成ssh key后，添加到gitlab中：
-
+![](https://raw.githubusercontent.com/shendl1978/blog/gh-pages/wiki/f.png)
 # git常用技巧
 	好了，现在我们已经有了便于访问的git服务器，大家可以一起协作使用git进行开发了。
 ## git和http方式的区别
@@ -353,4 +353,6 @@ git submodule update   下载子模块的最新源代码到本地。
 在子模块中，最好不要修改代码。而是另外作为一个独立的git项目把该子模块下载下来，进行开发和提交。
 在包含子模块的项目中，只执行git submodule update 命令下载最新的代码。因为git submodule update命令会下载项目最新代码并直接覆盖掉本地代码。因此不应该在子模块中修改代码。
 如果一定要在子模块中修改代码，可以在子模块中新建一个分支，在该独立分支中开发，最后与项目代码进行分支合并或者子树合并。
+
+
 
