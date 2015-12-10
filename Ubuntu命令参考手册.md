@@ -42,42 +42,42 @@ aptitude search 软件包
 
 apt-cache stats
 
-显示系统全部可用包的名称
+### 显示系统全部可用包的名称
 
 apt-cache pkgnames
 
-显示包的信息
+### 显示包的信息
 
 apt-cache show k3b
 
-查找文件属于哪个包
+### 查找文件属于哪个包
 
 apt-file search filename
 
-查看已经安装了哪些包
+### 查看已经安装了哪些包
 
 dpkg -l
 
-查询软件xxx依赖哪些包
+### 查询软件xxx依赖哪些包
 
 apt-cache depends xxx
 
-查询软件xxx被哪些包依赖
+### 查询软件xxx被哪些包依赖
 
 apt-cache rdepends xxx
 
-增加一个光盘源
+### 增加一个光盘源
 
 sudo apt-cdrom add
 
-系统更新
+### 系统更新
 
 sudo apt-get update (这一步更新包列表)
 sudo apt-get dist-upgrade (这一步安装所有可用更新)
 或者
 sudo apt-get upgrade (这一步安装应用程序更新，不安装新内核等)
 
-查询程序属于哪一个debian包
+### 查询程序属于哪一个debian包
 如，程序名是 dh_installdeb
 
 $dpkg  -S `which dh_installdeb`
@@ -85,13 +85,13 @@ debhelper: /usr/bin/dh_installdeb
 $dpkg -l | grep debhelper
 ii  debhelper                              7.4.15ubuntu1                                   helper programs for debian/rules
 
-另一种更强的方法：
+_**另一种更强的方法：**_
 apt-file update
 apt-file search  filename
    可以找到该文件属于哪一个deb包。
 
 
-清除所有已删除包的残馀配置文件
+### 清除所有已删除包的残馀配置文件
 
 dpkg -l |grep ^rc|awk '{print $2}' |sudo xargs dpkg -P 
 
@@ -109,24 +109,23 @@ Type dpkg--license for copyright license and lack of warranty (GNU GPL) [*].
 Optionsmarked [*] produce a lot of output - pipe it through `less' or`more' !
 
  
-编译时缺少h文件的自动处理
+### 编译时缺少h文件的自动处理
 
 sudo auto-apt run ./configure
 
-查看安装软件时下载包的临时存放目录
+### 查看安装软件时下载包的临时存放目录
 
 ls /var/cache/apt/archives
 
-      如果你有一些自己的deb包需要安装，可以把它们复制到/var/cache/apt/archives目录下，然后就可以使用apt-get install 包名   安装。
+如果你有一些自己的deb包需要安装，可以把它们复制到/var/cache/apt/archives目录下，然后就可以使用apt-get install 包名   安装。
 
-       使用apt-get install命令比dpkg -i 命令更好，因为apt-get install命令会自动安装依赖的软件包。  
+使用apt-get install命令比dpkg -i 命令更好，因为apt-get install命令会自动安装依赖的软件包。  
 
-
-      dpkg -i 命令安装时，则可能会遇到软件包依赖不满足而无法安装的错误。
-
+pkg -i 命令安装时，则可能会遇到软件包依赖不满足而无法安装的错误。
 
 
-备份当前系统安装的所有包的列表
+
+### 备份当前系统安装的所有包的列表
 
 dpkg --get-selections | grep -v deinstall > ~/somefile
 
@@ -136,7 +135,7 @@ dpkg --set-selections < ~/somefile
 sudo dselect  或者 sudo  apt-get  dselect-upgrade  
 
 
-安装debian包时自动回答yes
+### 安装debian包时自动回答yes
 
 sudo apt-get install/dselect-upgrade 等命令后，可以加上-y 表示自动回答yes。
 
@@ -148,93 +147,92 @@ sudo apt-get install/dselect-upgrade 等命令后，可以加上-y 表示自动�
 
 那么不论什么样的情况，apt-get都会执行安装。 但使用这个选项可能会造成系统问题。
 
-清理旧版本的软件缓存
+### 清理旧版本的软件缓存
 
 sudo apt-get autoclean
 
-清理所有软件缓存
+### 清理所有软件缓存
 
 sudo apt-get clean
 
-删除系统不再使用的孤立软件
+### 删除系统不再使用的孤立软件
 
 sudo apt-get autoremove
 
-查看包在服务器上面的地址
+### 查看包在服务器上面的地址
 
 apt-get -qq --print-uris install ssh | cut -d/' -f2
 
  
-彻底删除Gnome
+### 彻底删除Gnome
 
 apt-get --purge remove liborbit2
 
-彻底删除KDE
+### 彻底删除KDE
 
 apt-get --purge remove libqt3-mt libqtcore4
 
-一键安装LAMP服务
+### 一键安装LAMP服务
 
 sudo tasksel install lamp-server
 
-删除旧内核
+### 删除旧内核
 
 sudo aptitude purge ~ilinux-image-.*/(/!`uname -r`/)
 
-导入ppa源的key值
+### 导入ppa源的key值
 
 #W: GPG签名验证错误： http://ppa.launchpad.net jaunty Release: 由于没有公钥，下列签名无法进行验证： NO_PUBKEY 5126890CDCC7AFE0
 sudo apt-key adv --recv-keys --keyserver keyserver.ubuntu.com 5126890CDCC7AFE0 #5126890CDCC7AFE0替换为你需要导入的Key值
 
-增加一个ppa源
+### 增加一个ppa源
 
 sudo add-apt-repository ppa:user/ppa-name  
 #使用 ppa 的地址替换 ppa:user/ppa-name
 
-系统升级
-
-    这里指的是版本间的升级，例如9.04=>10.04。
-
-    使用该升级方式通常需要使能backports源。
+### 系统升级
+这里指的是版本间的升级，例如9.04=>10.04。
+使用该升级方式通常需要使能backports源。
 
 sudo apt-get update
 sudo apt-get install update-manager-core
 sudo do-release-upgrade
 
-系统
-查看内核
+## 系统
+### 查看内核
 
 uname -a
 
-查看系统是32位还是64位
+### 查看系统是32位还是64位
 
-#查看long的位数，返回32或64
+### 查看long的位数，返回32或64
 getconf LONG_BIT
-#查看文件信息，包含32-bit就是32位，包含64-bit就是64位
+
+### #查看文件信息，包含32-bit就是32位，包含64-bit就是64位
 file /sbin/init
 
-查看Ubuntu版本
+### 查看Ubuntu版本
 
 cat /etc/issue
 或 cat /etc/lsb-release 
 或 lsb_release -dsc
 
-查看内核加载的模块
+### 查看内核加载的模块
 
 lsmod
 
-查看PCI设备
+### 查看PCI设备
 
 lspci
 
-查看USB设备
+### 查看USB设备
 
 lsusb 
 
-#加参数 -v 可以显示USB设备的描述表（descriptors）
+加参数 -v 可以显示USB设备的描述表（descriptors）
 lsusb -v
 
-查看网卡状态
+### 查看网卡状态
 
 sudo apt-get install ethtool 
 sudo ethtool eth0
@@ -244,147 +242,144 @@ sudo ethtool eth0
 sudo apt-get install wakeonlan
 或 sudo ethtool -s eth0 wol g
 
-查看CPU信息
+### 查看CPU信息
 
 cat /proc/cpuinfo
 
-显示当前硬件信息
+### 显示当前硬件信息
 
 sudo lshw
 
-      这个命令可以显示详尽的硬件信息，包括厂商，信号，能力，总线等信息。使用lshw |more 耐心查看。
+这个命令可以显示详尽的硬件信息，包括厂商，信号，能力，总线等信息。使用lshw |more 耐心查看。
 
-    lshw -html  > lshw.html 生成网页形式的页面。
+lshw -html  > lshw.html 生成网页形式的页面。
 
-    lshw  -short  查看硬件的简要信息。
+lshw  -short  查看硬件的简要信息。
 
 
-获取CPU序列号或者主板序列号
+### 获取CPU序列号或者主板序列号
 
-#CPU ID
+#### CPU ID
 sudo dmidecode -t 4 | grep ID
-#Serial Number
+#### Serial Number
 sudo dmidecode  | grep  Serial
-#CPU
+#### CPU
 sudo dmidecode -t 4
-#BIOS
+#### BIOS
 sudo dmidecode -t 0
-#主板：
+#### 主板：
 sudo dmidecode -t 2
-#OEM:
+#### OEM:
 sudo dmidecode -t 11
 
-显示当前内存大小
+### 显示当前内存大小
 
 free -m |grep "Mem" | awk '{print $2}'
 
-查看硬盘温度
+### 查看硬盘温度
 
 sudo apt-get install hddtemp
 sudo hddtemp /dev/sda
 
-显示系统运行时间
+### 显示系统运行时间
 
 uptime
 
-查看系统限制
+### 查看系统限制
 
 ulimit -a
 
-查看内核限制
+### 查看内核限制
 
 ipcs -l
 
-查看当前屏幕分辨率
+### 查看当前屏幕分辨率
 
 xrandr
 
-硬盘
-查看硬盘的分区
+## 硬盘
+### 查看硬盘的分区
 
 sudo fdisk -l
 
 Blocks字段表示分区的大小，它的单位是1024字节，也就是KB。
 
-硬盘分区
+### 硬盘分区
 
-#危险！小心操作。
+####危险！小心操作。
 sudo fdisk /dev/sda
 
-硬盘格式化
-
-#危险！将第一个分区格式化为 ext3 分区, mkfs.reiserfs mkfs.xfs mkfs.vfat
+### 硬盘格式化
+####危险！将第一个分区格式化为 ext3 分区, mkfs.reiserfs mkfs.xfs mkfs.vfat
 sudo mkfs.ext3 /dev/sda1
 
-硬盘检查
-
-#危险！检查第一个分区，请不要检查已经挂载的分区，否则容易丢失和损坏数据
+### 硬盘检查
+####危险！检查第一个分区，请不要检查已经挂载的分区，否则容易丢失和损坏数据
 sudo fsck /dev/sda1
 
-分区挂载
+### 分区挂载
 
 sudo mount -t 文件系统类型 设备路经 访问路经 
-#常用文件类型如下： iso9660 光驱文件系统, vfat fat/fat32分区, ntfs ntfs分区, smbfs windows网络共享目录, reiserfs、ext3、xfs Linux分区
-#如果中文名无法显示尝试在最後增加 -o nls=utf8 或 -o iocharset=utf8 
-#如果需要挂载後，普通用户也可以使用，在 -o 的参数後面增加 ,umask=022 如：-o nls=utf8,umask=022
+####常用文件类型如下： iso9660 光驱文件系统, vfat fat/fat32分区, ntfs ntfs分区, smbfs windows网络共享目录, reiserfs、ext3、xfs Linux分区
+####如果中文名无法显示尝试在最後增加 -o nls=utf8 或 -o iocharset=utf8 
+####如果需要挂载後，普通用户也可以使用，在 -o 的参数後面增加 ,umask=022 如：-o nls=utf8,umask=022
 
-分区卸载
+### 分区卸载
 
 sudo umount 目录名或设备名
 
-只读挂载ntfs分区
+### 只读挂载ntfs分区
 
 sudo mount -t ntfs -o nls=utf8,umask=0 /dev/sdb1 /mnt/c
 
-可写挂载ntfs分区
+### 可写挂载ntfs分区
 
 sudo mount -t ntfs-3g -o locale=zh_CN.utf8,umask=0 /dev/sdb1 /mnt/c
 
-
-     默认安装的ubuntu桌面版，会自动只读mount ntfs格式的分区。    
+默认安装的ubuntu桌面版，会自动只读mount ntfs格式的分区。    
 
 sudo apt-get install ntfs-3g
 
-    安装这个软件包之后，就会自动以读写方式mount ntfs格式的分区了。
+安装这个软件包之后，就会自动以读写方式mount ntfs格式的分区了。
 
 
-      如果不安装这个软件包，必须使用root权限写fat格式的磁盘。而且速度很慢。安装这个软件包后，可以用一般用户写fat格式磁盘，速度恢复正常。
+如果不安装这个软件包，必须使用root权限写fat格式的磁盘。而且速度很慢。安装这个软件包后，可以用一般用户写fat格式磁盘，速度恢复正常。
 
-      我曾经写fat格式的U盘速度非常慢，只有几百KB/s。安装这个软件包后，写入速度恢复正常，达到30多MB/s。
+我曾经写fat格式的U盘速度非常慢，只有几百KB/s。安装这个软件包后，写入速度恢复正常，达到30多MB/s。
 
-挂载fat32分区
+### 挂载fat32分区
 
 sudo mount -t vfat -o iocharset=utf8,umask=0 /dev/sda1 /mnt/c
 
-挂载共享文件
+### 挂载共享文件
 
 sudo mount -t smbfs -o  username=xxx,password=xxx,iocharset=utf8 //192.168.1.1/share /mnt/share
 
-挂载ISO文件
+### 挂载ISO文件
 
 sudo mount -t iso9660 -o loop,utf8 xxx.iso /mnt/iso
 
-查看IDE硬盘信息
+### 查看IDE硬盘信息
 
 sudo hdparm -i /dev/hda
 
-查看软raid阵列信息
+### 查看软raid阵列信息
 
 cat /proc/mdstat
 
-参看硬raid阵列信息
+### 参看硬raid阵列信息
 
 dmesg |grep -i raid
 cat /proc/scsi/scsi
 
-查看SATA硬盘信息
+### 查看SATA硬盘信息
 
 sudo hdparm -I /dev/sda
 或
 sudo apt-get install blktool
 sudo blktool /dev/sda id
 
-查看硬盘剩余空间
+### 查看硬盘剩余空间
 
 df
 
@@ -408,33 +403,33 @@ df
       --help     显示此帮助信息并离开
       --version  显示版本信息并离开
 
-查看目录占用空间
+### 查看目录占用空间
 
 du -hs 目录名
 
-优盘没法卸载
+### 优盘没法卸载
 
 sync
 fuser -km /media/usbdisk
 
-使用文件来增加交换空间
+### 使用文件来增加交换空间
 
-#创建一个512M的交换文件 /swapfile
+####创建一个512M的交换文件 /swapfile
 sudo dd if=/dev/zero of=/swapfile bs=1M count=512 
 sudo mkswap /swapfile
 sudo swapon /swapfile
 #sudo vim /etc/fstab #加到fstab文件中让系统引导时自动启动
 /swapfile swap swap defaults 0 0
 
-查看硬盘当前读写情况
+### 查看硬盘当前读写情况
 
-# 首先安装 sysstat 包
+#### 首先安装 sysstat 包
 sudo apt-get install sysstat
-#每2秒刷新一次
+#### 每2秒刷新一次
 sudo iostat -x 2
 
-进程
-查看当前的内存使用情况
+## 进程
+### 查看当前的内存使用情况
 
 free
 
@@ -448,45 +443,45 @@ usage:free [-b|-k|-m|-g] [-l] [-o] [-t] [-s delay] [-c count] [-V]
   -c update [count] times
   -V display version information and exit
 
-连续监视内存使用情况
+### 连续监视内存使用情况
 
 watch  -d free
-# 使用 Ctrl + c 退出
+####  使用 Ctrl + c 退出
 
-动态显示进程执行情况
+### 动态显示进程执行情况
 
 top
 top指令运行时输入H或？打开帮助窗口，输入Q退出指令。
 
-查看当前有哪些进程
+### 查看当前有哪些进程
 
 ps -AFL
 
-查看目前登入用户运行的程序
+### 查看目前登入用户运行的程序
 
 w
 
-查看当前用户程序实际内存占用，并排序
+### 查看当前用户程序实际内存占用，并排序
 
 ps -u $USER -o pid,rss,cmd --sort -rss
 
-统计程序的内存耗用
+### 统计程序的内存耗用
 
 ps -eo fname,rss|awk '{arr[$1]+=$2} END {for (i in arr) {print i,arr[i]}}'|sort -k2 -nr
 
-按内存从大到小排列进程
+### 按内存从大到小排列进程
 
 ps -eo "%C  : %p : %z : %a"|sort -k5 -nr
 
-按cpu利用率从大到小排列进程
+### 按cpu利用率从大到小排列进程
 
 ps -eo "%C  : %p : %z : %a"|sort  -nr
 
-查看当前进程树
+### 查看当前进程树
 
 pstree
 
-中止一个进程
+### 中止一个进程
 
 kill 进程号(就是ps -A中的第一列的数字)
 或者 killall 进程名
@@ -496,40 +491,40 @@ kill 进程号(就是ps -A中的第一列的数字)
 kill -9 进程号
 或者 killall -9 进程名
 
-图形方式中止一个程序
+### 图形方式中止一个程序
 
 xkill 出现骷髅标志的鼠标，点击需要中止的程序即可
 
  
-查看进程打开的文件
+### 查看进程打开的文件
 
 lsof -p 进程的pid
 
-显示开启文件abc.txt的进程
+### 显示开启文件abc.txt的进程
 
 lsof abc.txt 
 
-显示22端口现在运行什么程序
+### 显示22端口现在运行什么程序
 
 lsof -i :22 
 
-显示nsd进程现在打开的文件
+### 显示nsd进程现在打开的文件
 
 lsof -c nsd
 
-在後台运行程序，退出登录後，并不结束程序
+### 在後台运行程序，退出登录後，并不结束程序
 
 nohup 程序 &
-#查看中间运行情况　tail nohup
+#### 查看中间运行情况　tail nohup
 
-在后台运行交互式程序，退出登录后，并不结束程序
+### 在后台运行交互式程序，退出登录后，并不结束程序
 
 sudo apt-get install screen
 screen vim a.txt
-#直接退出后使用 
+#### 直接退出后使用 
 screen -ls   # 1656.pts-0.ubuntu   (Detached)
 screen -r 1656  #恢复
-#热键，同时按下Ctrl和a键结束后，再按下功能键
+#### 热键，同时按下Ctrl和a键结束后，再按下功能键
 C-a ?   #显示所有键绑定信息
 C-a w   #显示所有窗口列表
 C-a C-a #切换到之前显示的窗口
@@ -541,117 +536,117 @@ C-a a   #发送 C-a到当前窗口
 C-a d   #暂时断开screen会话
 C-a k   #杀掉当前窗口
 
-详细显示程序的运行信息
+### 详细显示程序的运行信息
 
 strace -f -F -o outfile <cmd>
 
-增加系统最大打开文件个数
+### 增加系统最大打开文件个数
 
 echo 4096 > /proc/sys/fs/file-max
-#或者
+#### 或者
 ulimit -n 4096
 
-清除僵尸进程
+### 清除僵尸进程
 
 ps -eal | awk '{ if ($2 == "Z") {print $4}}' | xargs sudo kill -9
 
-将大于120M内存的php-cgi都杀掉
+### 将大于120M内存的php-cgi都杀掉
 
 ps -eo pid,fname,rss|grep php-cgi|grep -v grep|awk '{if($3>=120000) print $1}' | xargs sudo kill -9
 
-Linux系统中如何限制用户进程CPU占用率
+### Linux系统中如何限制用户进程CPU占用率
 
 renice +10 `ps aux | awk '{ if ($3 > 0.8 && id -u $1 > 500) print $2}'` 
-#或直接编辑/etc/security/limits.conf文件。
+#### 或直接编辑/etc/security/limits.conf文件。
 
-ADSL
-配置ADSL
+## ADSL
+### 配置ADSL
 
 sudo pppoeconf
 
-ADSL手工拨号
+### ADSL手工拨号
 
 sudo pon dsl-provider
 
-激活ADSL
+### 激活ADSL
 
 sudo /etc/ppp/pppoe_on_boot
 
-断开ADSL
+### 断开ADSL
 
 sudo poff
 
-查看拨号日志
+### 查看拨号日志
 
 sudo plog
 
-如何设置动态域名
+### 如何设置动态域名
 
-#首先去 http://www.3322.org 申请一个动态域名
-#然後修改 /etc/ppp/ip-up 增加拨号时更新域名指令
+#### 首先去 http://www.3322.org 申请一个动态域名
+#### 然後修改 /etc/ppp/ip-up 增加拨号时更新域名指令
 sudo vim /etc/ppp/ip-up
-#在最後增加如下行
+#### 在最後增加如下行
 w3m -no-cookie -dump 'http://username:password@members.3322.org/dyndns/update?system=dyndns&hostname=yourdns.3322.org'
 
-网络
-根据IP查网卡地址
+## 网络
+### 根据IP查网卡地址
 
 arping IP地址
 
-根据IP查电脑名
+### 根据IP查电脑名
 
 nmblookup -A IP地址
 
-查看当前IP地址
+### 查看当前IP地址
 
 ifconfig eth0 |awk '/inet/ {split($2,x,":");print x[2]}'
 
-查看当前外网的IP地址
+### 查看当前外网的IP地址
 
 w3m -no-cookie -dump www.ip138.com/ip2city.asp|grep -o '[0-9]/{1,3/}/.[0-9]/{1,3/}/.[0-9]/{1,3/}/.[0-9]/{1,3/}'
 w3m -no-cookie -dump ip.loveroot.com|grep -o '[0-9]/{1,3/}/.[0-9]/{1,3/}/.[0-9]/{1,3/}/.[0-9]/{1,3/}'
 curl ifconfig.me
 
-查看当前监听80端口的程序
+### 查看当前监听80端口的程序
 
 lsof -i :80
 
-查看当前网卡的物理地址
+### 查看当前网卡的物理地址
 
 ifconfig eth0 | head -1 | awk '{print $5}'
 
-同一个网卡增加第二个IP地址
+### 同一个网卡增加第二个IP地址
 
-#在网卡eth0上增加一个1.2.3.4的IP：
+#### 在网卡eth0上增加一个1.2.3.4的IP：
 sudo ifconfig eth0:0 1.2.3.4 netmask 255.255.255.0
-#删除增加的IP：
+#### 删除增加的IP：
 sudo ifconfig eth0:0 down
 
-立即让网络支持nat
+### 立即让网络支持nat
 
 echo 1 | sudo tee /proc/sys/net/ipv4/ip_forward
 sudo iptables -t nat -I POSTROUTING -j MASQUERADE
 
-查看路由信息
+### 查看路由信息
 
 netstat -rn
 sudo route -n
 
-手工增加一条路由
+### 手工增加一条路由
 
 sudo route add -net 192.168.0.0 netmask 255.255.255.0 gw 172.16.0.1
 
-手工删除一条路由
+### 手工删除一条路由
 
 sudo route del -net 192.168.0.0 netmask 255.255.255.0 gw 172.16.0.1
 
-修改网卡MAC地址的方法
+### 修改网卡MAC地址的方法
 
 sudo ifconfig eth0 down #关闭网卡
 sudo ifconfig eth0 hw ether 00:AA:BB:CC:DD:EE #然后改地址
 sudo ifconfig eth0 up #然后启动网卡
 
-永久改地址方法
+### 永久改地址方法
 
 sudo gedit /etc/network/interfaces
 
