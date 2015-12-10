@@ -2715,7 +2715,7 @@ apt-get install package --reinstall #重新安装软件包
 
 apitude reinstall package #同上
 
-移除软件包
+### 移除软件包
 
 dpkg -r package #删除软件包
 
@@ -2729,13 +2729,13 @@ apt-get remove package --purge #删除软件包及配置文件
 
 apitude purge pattern #同上
 
-自动移除软件包
+### 自动移除软件包
 
 apt-get autoremove #删除不再需要的软件包
 
 注：aptitude 没有，它会自动解决这件事
 
-清除下载的软件包
+### 清除下载的软件包
 
 apt-get clean #清除 /var/cache/apt/archives 目录
 
@@ -2745,13 +2745,14 @@ apt-get autoclean #清除 /var/cache/apt/archives 目录，不过只清理过时
 
 aptitude autoclean #同上
 
-编译相关 apt-get source package #获取源码
+### 编译相关 
+apt-get source package #获取源码
 
 apt-get build-dep package #解决编译源码 package 的依赖关系
 
 aptitude build-dep pattern #解决编译源码 pattern 的依赖关系
 
-平台相关
+### 平台相关
 
 apt-cross --arch ARCH --show package 显示属于 ARCH 构架的 package 软件包信息
 
@@ -2775,13 +2776,13 @@ apt-cross --arch ARCH --update #升级属于 ARCH 构架的 package 软件包
 
  show 时也要指定 ARCH。
 
-更新源
+### 更新源
 
 apt-get update #更新源
 
 aptitude update #同上 
 
-更新系统
+### 更新系统
 
 apt-get upgrade #更新已经安装的软件包
 
@@ -2791,309 +2792,309 @@ apt-get dist-upgrade #升级系统
 
 aptitude full-upgrade #同上
 
-连接和管理Apple设备
-    Apple使用iTunes管理它的移动设备。但是iTunes只有MacOS和Windows版本，并没有发布Linux版。
-    libimobiledevice 是一个开源的项目，用于在Linux下链接和管理Apple的移动设备(iOS操作系统)。
-     ubuntu12.04下执行如下命令：
-sudo apt-get install libimobiledevice-dev libimobiledevice2 libplist-utils ideviceinstaller libimobiledevice-utils
+## 连接和管理Apple设备
+    > Apple使用iTunes管理它的移动设备。但是iTunes只有MacOS和Windows版本，并没有发布Linux版。
+>     libimobiledevice 是一个开源的项目，用于在Linux下链接和管理Apple的移动设备(iOS操作系统)。
+>      ubuntu12.04下执行如下命令：
+> sudo apt-get install libimobiledevice-dev libimobiledevice2 libplist-utils ideviceinstaller libimobiledevice-utils
 
-      然后把Apple的移动设备连接到计算机的usb口上，就可以在 “文件夹” 上看到mount了该设备了。 
-      libimobiledevice 破解了Apple管理iOS设备的usb协议，因此它比iTunes更强大，不仅可以看到应用程序，而且可以直接探索应用程序的所有目录和文件。
-     libimobiledevice 是黑iOS操作系统的神兵利器，也可以用来探索现有iOS的应用的文件结构。
+>       然后把Apple的移动设备连接到计算机的usb口上，就可以在 “文件夹” 上看到mount了该设备了。 
+>       libimobiledevice 破解了Apple管理iOS设备的usb协议，因此它比iTunes更强大，不仅可以看到应用程序，而且可以直接探索应用程序的所有目录和文件。
+>      libimobiledevice 是黑iOS操作系统的神兵利器，也可以用来探索现有iOS的应用的文件结构。
       
 
-统计整个目录下代码行数的简单方法：
+## 统计整个目录下代码行数的简单方法：
 
  wc -l `find ./ -name "*.c"`
 
  wc -l `find ./ -name "*.h"`
 
 
-       其他语言也类似：  *.cpp,*.java,*.py,*.rb,*.js    etc.
+其他语言也类似：  *.cpp,*.java,*.py,*.rb,*.js    etc.
 
-netpbm
+## netpbm
 
 Netpbm是Linux下的一套工具，它可以在不同的图片格式之间相互转换。它包括300多个命令行工具在100多种不同的图片格式之间相互转换！  有了netpbm，妈妈再也不会为了我的图片发愁了:)
 
 官方文档： http://netpbm.sourceforge.net/doc/
 
- Converters
-       ppmtompeg
-              convert series of PPM frames to an MPEG movie
-       jpegtopnm
-              convert JFIF/JPEG/EXIF file to Netpbm format
-       pnmtojpeg
-              convert PPM to JPEG/JFIF/EXIF format
-       anytopnm
-              convert any graphics format to Netpbm format
-       bmptoppm
-              convert Windows or OS/2 Bitmap file to PPM
-       ppmtobmp
-              convert PPM to Windows or OS/2 Bitmap file
-       winicontoppm
-              convert Windows icon file to PPM
-       ppmtowinicon
-              convert PPM to Windows icon file
-       giftopnm
-              convert GIF to portable anymap
-       ppmtogif
-              convert PPM to GIF
-       pnmtopng
-              convert Netpbm format to Portable Network Graphics
-       pngtopnm
-              convert PNG (Portable Network Graphics) to Netpbm formats
-       palmtopnm
-              convert Palm pixmap to Netpbm formats
-       pnmtopalm
-              convert Netpbm formats to Palm pixmap
-       jbigtopbm
-              convert JBIG BIE (compressed bitmap) to PBM
-       pamtopnm
-              convert a PAM image to PBM, PGM, or PPM
-       pbmtojbig
-              convert PBM to JBIG BIE (compressed bitmap)
-       pnmtofiasco
-              convert Netpbm image to Fiasco (wfa) highly compressed format
-       fiascotopnm
-              convert Fiasco (wfa) highly compressed format to Netpbm image
-       hpcdtoppm
-              convert photo CD to PPM
-       pbmtonokia
-              convert PBM to Nokia Smart Messaging Format (SMF)
-       pbmtowbmp
-              convert PBM to WAP (Wireless App Protocol) Wireless Bitmap
-       wbmptopbm
-              convert WAP (Wireless App Protocol) Wireless Bitmap to PBM
-       neotoppm
-              convert Atari Neochrome (.neo) image to PPM
-       ppmtoneo
-              convert PPM image to Atari Neochrome (.neo)
-       pbmtomda
-              convert from PBM to Microdesign (for Amstrad PCWs)
-       mdatopbm
-              convert from Microdesign (for Amstrad PCWs) to PBM
-       atktopbm
-              convert Andrew Toolkit raster object to PBM
-       pbmtoatk
-              convert PBM to Andrew Toolkit raster object
-       brushtopbm
-              convert Xerox doodle brushes to PBM
-       cmuwmtopbm
-              convert CMU window manager format to PBM
-       g3topbm
-              convert Group 3 FAX to PBM
-       pbmtog3
-              convert PBM to Group 3 FAX
-       icontopbm
-              convert Sun icon to PBM
-       pbmtoicon
-              convert PBM to Sun icon
-       gemtopnm
-              convert GEM .img format to PBM or pixmap
-       macptopbm
-              convert MacPaint to PBM
-       pbmtomacp
-              convert PBM to MacPaint
-       mgrtopbm
-              convert MGR format to PBM
-       pbmtomgr
-              convert PBM to MGR format
-       pi3topbm
-              convert Atari Degas .pi3 to PBM
-       pbmtopi3
-              convert PBM to Atari Degas .pi3
-       xbmtopbm
-              convert X10 or X11 bitmap to PBM
-       pbmtoxbm
-              convert PBM to X11 bitmap
-       pbmtox10bm
-              convert PBM to X10 bitmap
-       ybmtopbm
-              convert Bennet Yee "face" file into PBM
-       pbmtoybm
-              convert PBM into Bennet Yee "face" file
-       pbmto10x
-              convert PBM to Gemini 10x printer graphics
-       pbmtoascii
-              convert PBM to ASCII graphic form
-       asciitopgm
-              convert ASCII character graphics to PGM
-       pbmtobbnbg
-              convert PBM to BBN BitGraph graphics
-       pbmtocmuwm
-              convert PBM to CMU window manager format
-       pbmtoepson
-              convert PBM to Epson printer graphics
-      pbmtogem
-              convert PBM into GEM .img file
-       pbmtogo
-              convert PBM to GraphOn graphics
-       pbmtolj
-              convert PBM to HP LaserJet black and white graphics
-       ppmtolj
-              convert PPM to HP LaserJet color graphics (PCL)
-       pjtoppm
-              convert HP PaintJet file to PPM
-       ppmtopj
-              convert PPM to HP PaintJet file
-       thinkjettopbm
-              convert HP Thinkjet printer stream to PBM
-      pbmtoplot
-              convert PBM into Unix plot(5) file
-       pbmtoptx
-              convert PBM to Printronix graphics
-       pbmtozinc
-              convert PBM to Zinc Interface Library icon
-       fitstopnm
-              convert FITS format to portable anymap
-       pnmtofits
-              convert Netpbm formats to FITS format
-       fstopgm
-              convert Usenix FaceSaver(tm) format to PGM
-       pgmtofs
-              convert PGM to Usenix FaceSaver(tm) format
-       hipstopgm
-              convert HIPS format to PGM
-       lispmtopgm
-              convert a Lisp Machine bitmap file into PGM format
-       pgmtolispm
-              convert PGM into Lisp Machine format
-       pnmtops
-              convert Netpbm formats to Postscript
-       pstopnm
-              convert Postscript to Netpbm formats
-       psidtopgm
-              convert PostScript "image" data to PGM
-       pbmtolps
-              convert PBM image to Postscript using lines
-       pbmtoepsi
-              convert a PBM image to encapsulated Postscript preview bitmap
-       pbmtopsg3
-              convert PBM images to Postscript using G3 fax compression.
-       rawtopgm
-              convert raw grayscale bytes to PGM
-       pgmtopbm
-              convert PGM to PBM
-       gouldtoppm
-              convert Gould scanner file to PPM
-       ilbmtoppm
-              convert IFF ILBM to PPM
-       ppmtoilbm
-              convert PPM to IFF ILBM
-      imgtoppm
-              convert Img-whatnot to PPM
-       mtvtoppm
-              convert MTV ray-tracer output to PPM
-       pcxtoppm
-              convert PC Paintbrush format to PPM
-       pgmtoppm
-              colorize a portable graymap into a PPM
-       pi1toppm
-              convert Atari Degas .pi1 to PPM
-       ppmtopi1
-              convert PPM to Atari Degas .pi1
-       picttoppm
-              convert Macintosh PICT to PPM
-       ppmtopict
-              convert PPM to Macintosh PICT
-       qrttoppm
-              convert QRT ray-tracer output to PPM
-       rawtoppm
-              convert raw RGB bytes to PPM
-       sldtoppm
-              convert an AutoCAD slide file into a PPM
-       spctoppm
-              convert Atari compressed Spectrum to PPM
-      sputoppm
-              convert Atari uncompressed Spectrum to PPM
-       tgatoppm
-              convert TrueVision Targa file to PPM
-       ppmtotga
-              convert PPM to TrueVision Targa file
-       ximtoppm
-              convert Xim to PPM
-       xpmtoppm
-              convert XPM format to PPM
-       ppmtoxpm
-              convert PPM to XPM format
-       yuvtoppm
-              convert Abekas YUV format to PPM
-       eyuvtoppm
-              convert Encoder/Berkeley YUV format to PPM
-       ppmtoeyuv
-              convert PPM to Encoder/Berkeley YUV format
-       ppmtoyuv
-              convert PPM to Abekas YUV format
-       ppmtoyuvsplit
-              convert PPM to 3 subsampled raw YUV files
-       yuvsplittoppm
-              merge 3 subsampled raw YUV files to one PPM
-       ppmtoacad
-              convert PPM to AutoCAD database or slide
-       ppmtoicr
-              convert PPM to NCSA ICR graphics
-       ppmtopcx
-              convert PPM to PC Paintbrush format
-      ppmtopgm
-              convert PPM to portable graymap
-       ppmtopuzz
-              convert PPM to X11 "puzzle" file
-       rasttopnm
-              convert Sun raster file to Netpbm formats
-       pnmtorast
-              convert Netpbm formats to Sun raster file
-       tifftopnm
-              convert TIFF file to portable anymap
-       pnmtotiff
-              convert Netpbm formats to TIFF RGB file
-       pnmtotiffcmyk
-              convert Netpbm formats to TIFF CMYK file
-       xwdtopnm
-              convert X10 or X11 window dump to Netpbm formats
-       pnmtoxwd
-              convert Netpbm formats to X11 window dump
-       pnmtoplainpnm
-              convert regular Netpbm format image into plain Netpbm format
-       pbmtopgm
-              convert PBM file to PGM by averaging areas
-       411toppm
-              convert 411 (Sony Mavica) to PPM
-       ppmtosixel
-              convert PPM to DEC sixel format
-       ppmtouil
-              convert PPM to Motif UIL icon file
-       sbigtopgm
-              convert Santa Barbara Instrument Group CCD file to PGM
-       vidtoppm
-              convert Parallax XVideo JPEG to sequence of PPM files
-       pnmtorle
-              convert PNM to Utah Raster Toolkit (urt/rle) file
-       rletopnm
-              convert Utah Raster Toolkit (urt/rle) file to PNM
-       ppmtoleaf
-              convert PPM to Interleaf
-       leaftoppm
-              convert Interleaf to PPM
-       bioradtopgm
-              convert Biorad confocal image to PGM
-       pbmtoln03
-              convert PGM image to Dec LN03+ Sixel image
-       pbmtopk
-              convert PBM image to packed format (PK) font
-       pktopbm
-              convert packed format (PK) font to PBM image
-` <div id="disqus_thread"></div>
-    <script type="text/javascript">
-        /* * * CONFIGURATION VARIABLES: EDIT BEFORE PASTING INTO YOUR WEBPAGE * * */
-        var disqus_shortname = 'shendl'; // required: replace example with your forum shortname
+>  Converters
+>        ppmtompeg
+>               convert series of PPM frames to an MPEG movie
+>        jpegtopnm
+>               convert JFIF/JPEG/EXIF file to Netpbm format
+>        pnmtojpeg
+>               convert PPM to JPEG/JFIF/EXIF format
+>        anytopnm
+>               convert any graphics format to Netpbm format
+>        bmptoppm
+>               convert Windows or OS/2 Bitmap file to PPM
+>        ppmtobmp
+>               convert PPM to Windows or OS/2 Bitmap file
+>        winicontoppm
+>               convert Windows icon file to PPM
+>        ppmtowinicon
+>               convert PPM to Windows icon file
+>        giftopnm
+>               convert GIF to portable anymap
+>        ppmtogif
+>               convert PPM to GIF
+>        pnmtopng
+>               convert Netpbm format to Portable Network Graphics
+>        pngtopnm
+>               convert PNG (Portable Network Graphics) to Netpbm formats
+>        palmtopnm
+>               convert Palm pixmap to Netpbm formats
+>        pnmtopalm
+>               convert Netpbm formats to Palm pixmap
+>        jbigtopbm
+>               convert JBIG BIE (compressed bitmap) to PBM
+>        pamtopnm
+>               convert a PAM image to PBM, PGM, or PPM
+>        pbmtojbig
+>               convert PBM to JBIG BIE (compressed bitmap)
+>        pnmtofiasco
+>               convert Netpbm image to Fiasco (wfa) highly compressed format
+>        fiascotopnm
+>               convert Fiasco (wfa) highly compressed format to Netpbm image
+>        hpcdtoppm
+>               convert photo CD to PPM
+>        pbmtonokia
+>               convert PBM to Nokia Smart Messaging Format (SMF)
+>        pbmtowbmp
+>               convert PBM to WAP (Wireless App Protocol) Wireless Bitmap
+>        wbmptopbm
+>               convert WAP (Wireless App Protocol) Wireless Bitmap to PBM
+>        neotoppm
+>               convert Atari Neochrome (.neo) image to PPM
+>        ppmtoneo
+>               convert PPM image to Atari Neochrome (.neo)
+>        pbmtomda
+>               convert from PBM to Microdesign (for Amstrad PCWs)
+>        mdatopbm
+>               convert from Microdesign (for Amstrad PCWs) to PBM
+>        atktopbm
+>               convert Andrew Toolkit raster object to PBM
+>        pbmtoatk
+>               convert PBM to Andrew Toolkit raster object
+>        brushtopbm
+>               convert Xerox doodle brushes to PBM
+>        cmuwmtopbm
+>               convert CMU window manager format to PBM
+>        g3topbm
+>               convert Group 3 FAX to PBM
+>        pbmtog3
+>               convert PBM to Group 3 FAX
+>        icontopbm
+>               convert Sun icon to PBM
+>        pbmtoicon
+>               convert PBM to Sun icon
+>        gemtopnm
+>               convert GEM .img format to PBM or pixmap
+>        macptopbm
+>               convert MacPaint to PBM
+>        pbmtomacp
+>               convert PBM to MacPaint
+>        mgrtopbm
+>               convert MGR format to PBM
+>        pbmtomgr
+>               convert PBM to MGR format
+>        pi3topbm
+>               convert Atari Degas .pi3 to PBM
+>        pbmtopi3
+>               convert PBM to Atari Degas .pi3
+>        xbmtopbm
+>               convert X10 or X11 bitmap to PBM
+>        pbmtoxbm
+>               convert PBM to X11 bitmap
+>        pbmtox10bm
+>               convert PBM to X10 bitmap
+>        ybmtopbm
+>               convert Bennet Yee "face" file into PBM
+>        pbmtoybm
+>               convert PBM into Bennet Yee "face" file
+>        pbmto10x
+>               convert PBM to Gemini 10x printer graphics
+>        pbmtoascii
+>               convert PBM to ASCII graphic form
+>        asciitopgm
+>               convert ASCII character graphics to PGM
+>        pbmtobbnbg
+>               convert PBM to BBN BitGraph graphics
+>        pbmtocmuwm
+>               convert PBM to CMU window manager format
+>        pbmtoepson
+>               convert PBM to Epson printer graphics
+>       pbmtogem
+>               convert PBM into GEM .img file
+>        pbmtogo
+>               convert PBM to GraphOn graphics
+>        pbmtolj
+>               convert PBM to HP LaserJet black and white graphics
+>        ppmtolj
+>               convert PPM to HP LaserJet color graphics (PCL)
+>        pjtoppm
+>               convert HP PaintJet file to PPM
+>        ppmtopj
+>               convert PPM to HP PaintJet file
+>        thinkjettopbm
+>               convert HP Thinkjet printer stream to PBM
+>       pbmtoplot
+>               convert PBM into Unix plot(5) file
+>        pbmtoptx
+>               convert PBM to Printronix graphics
+>        pbmtozinc
+>               convert PBM to Zinc Interface Library icon
+>        fitstopnm
+>               convert FITS format to portable anymap
+>        pnmtofits
+>               convert Netpbm formats to FITS format
+>        fstopgm
+>               convert Usenix FaceSaver(tm) format to PGM
+>        pgmtofs
+>               convert PGM to Usenix FaceSaver(tm) format
+>        hipstopgm
+>               convert HIPS format to PGM
+>        lispmtopgm
+>               convert a Lisp Machine bitmap file into PGM format
+>        pgmtolispm
+>               convert PGM into Lisp Machine format
+>        pnmtops
+>               convert Netpbm formats to Postscript
+>        pstopnm
+>               convert Postscript to Netpbm formats
+>        psidtopgm
+>               convert PostScript "image" data to PGM
+>        pbmtolps
+>               convert PBM image to Postscript using lines
+>        pbmtoepsi
+>               convert a PBM image to encapsulated Postscript preview bitmap
+>        pbmtopsg3
+>               convert PBM images to Postscript using G3 fax compression.
+>        rawtopgm
+>               convert raw grayscale bytes to PGM
+>        pgmtopbm
+>               convert PGM to PBM
+>        gouldtoppm
+>               convert Gould scanner file to PPM
+>        ilbmtoppm
+>               convert IFF ILBM to PPM
+>        ppmtoilbm
+>               convert PPM to IFF ILBM
+>       imgtoppm
+>               convert Img-whatnot to PPM
+>        mtvtoppm
+>               convert MTV ray-tracer output to PPM
+>        pcxtoppm
+>               convert PC Paintbrush format to PPM
+>        pgmtoppm
+>               colorize a portable graymap into a PPM
+>        pi1toppm
+>               convert Atari Degas .pi1 to PPM
+>        ppmtopi1
+>               convert PPM to Atari Degas .pi1
+>        picttoppm
+>               convert Macintosh PICT to PPM
+>        ppmtopict
+>               convert PPM to Macintosh PICT
+>        qrttoppm
+>               convert QRT ray-tracer output to PPM
+>        rawtoppm
+>               convert raw RGB bytes to PPM
+>        sldtoppm
+>               convert an AutoCAD slide file into a PPM
+>        spctoppm
+>               convert Atari compressed Spectrum to PPM
+>       sputoppm
+>               convert Atari uncompressed Spectrum to PPM
+>        tgatoppm
+>               convert TrueVision Targa file to PPM
+>        ppmtotga
+>               convert PPM to TrueVision Targa file
+>        ximtoppm
+>               convert Xim to PPM
+>        xpmtoppm
+>               convert XPM format to PPM
+>        ppmtoxpm
+>               convert PPM to XPM format
+>        yuvtoppm
+>               convert Abekas YUV format to PPM
+>        eyuvtoppm
+>               convert Encoder/Berkeley YUV format to PPM
+>        ppmtoeyuv
+>               convert PPM to Encoder/Berkeley YUV format
+>        ppmtoyuv
+>               convert PPM to Abekas YUV format
+>        ppmtoyuvsplit
+>               convert PPM to 3 subsampled raw YUV files
+>        yuvsplittoppm
+>               merge 3 subsampled raw YUV files to one PPM
+>        ppmtoacad
+>               convert PPM to AutoCAD database or slide
+>        ppmtoicr
+>               convert PPM to NCSA ICR graphics
+>        ppmtopcx
+>               convert PPM to PC Paintbrush format
+>       ppmtopgm
+>               convert PPM to portable graymap
+>        ppmtopuzz
+>               convert PPM to X11 "puzzle" file
+>        rasttopnm
+>               convert Sun raster file to Netpbm formats
+>        pnmtorast
+>               convert Netpbm formats to Sun raster file
+>        tifftopnm
+>               convert TIFF file to portable anymap
+>        pnmtotiff
+>               convert Netpbm formats to TIFF RGB file
+>        pnmtotiffcmyk
+>               convert Netpbm formats to TIFF CMYK file
+>        xwdtopnm
+>               convert X10 or X11 window dump to Netpbm formats
+>        pnmtoxwd
+>               convert Netpbm formats to X11 window dump
+>        pnmtoplainpnm
+>               convert regular Netpbm format image into plain Netpbm format
+>        pbmtopgm
+>               convert PBM file to PGM by averaging areas
+>        411toppm
+>               convert 411 (Sony Mavica) to PPM
+>        ppmtosixel
+>               convert PPM to DEC sixel format
+>        ppmtouil
+>               convert PPM to Motif UIL icon file
+>        sbigtopgm
+>               convert Santa Barbara Instrument Group CCD file to PGM
+>        vidtoppm
+>               convert Parallax XVideo JPEG to sequence of PPM files
+>        pnmtorle
+>               convert PNM to Utah Raster Toolkit (urt/rle) file
+>        rletopnm
+>               convert Utah Raster Toolkit (urt/rle) file to PNM
+>        ppmtoleaf
+>               convert PPM to Interleaf
+>        leaftoppm
+>               convert Interleaf to PPM
+>        bioradtopgm
+>               convert Biorad confocal image to PGM
+>        pbmtoln03
+>               convert PGM image to Dec LN03+ Sixel image
+>        pbmtopk
+>               convert PBM image to packed format (PK) font
+>        pktopbm
+>               convert packed format (PK) font to PBM image
+> ` <div id="disqus_thread"></div>
+>     <script type="text/javascript">
+>         /* * * CONFIGURATION VARIABLES: EDIT BEFORE PASTING INTO YOUR WEBPAGE * * */
+>         var disqus_shortname = 'shendl'; // required: replace example with your forum shortname
 
-        /* * * DON'T EDIT BELOW THIS LINE * * */
-        (function() {
-            var dsq = document.createElement('script'); dsq.type = 'text/javascript'; dsq.async = true;
-            dsq.src = '//' + disqus_shortname + '.disqus.com/embed.js';
-            (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
-        })();
-    </script>
-    <noscript>Please enable JavaScript to view the <a href="http://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
-    <a href="http://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
-    `
+>         /* * * DON'T EDIT BELOW THIS LINE * * */
+>         (function() {
+>             var dsq = document.createElement('script'); dsq.type = 'text/javascript'; dsq.async = true;
+>             dsq.src = '//' + disqus_shortname + '.disqus.com/embed.js';
+>             (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
+>         })();
+>     </script>
+>     <noscript>Please enable JavaScript to view the <a href="http://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+>     <a href="http://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+>     `
