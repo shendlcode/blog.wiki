@@ -349,10 +349,17 @@ git submodule update   下载子模块的最新源代码到本地。
 每次子模块代码更新时，需要执行git submodule update下载最新的源代码到本地。或者也可以cd 子模块目录，然后执行git pull获取源代码。
 
 注意：
-	子模块，通常用来引用第三方项目的某一个稳定版本的代码或者分支。
+子模块，通常用来引用第三方项目的某一个稳定版本的代码或者分支。
 在子模块中，最好不要修改代码。而是另外作为一个独立的git项目把该子模块下载下来，进行开发和提交。
 在包含子模块的项目中，只执行git submodule update 命令下载最新的代码。因为git submodule update命令会下载项目最新代码并直接覆盖掉本地代码。因此不应该在子模块中修改代码。
 如果一定要在子模块中修改代码，可以在子模块中新建一个分支，在该独立分支中开发，最后与项目代码进行分支合并或者子树合并。
+
+##  [gitTools](https://github.com/shendl1978/gitTools)
+[gitTools](https://github.com/shendl1978/gitTools)是一个开源项目，用于提供帮助简化git日常使用的工具。
+### [gitPullSubdir.py](https://github.com/shendl1978/gitTools/blob/master/src/com/shendl/git/gitPullSubdir.py)
+gitPullSubdir.py是gitTools包中的一个实用工具程序。使用它可以遍历指定目录下所有子目录，执行git pull，拉去最新代码。使用这个工具，可以帮助你快速更新所有git项目。
+gitPullSubdir.py  -i  XXX  遍历拉取指定目录下所有子目录的git项目的最新源码。
+
 
 
 PS:本文pdf版本，可以在如下地址下载：[Git超级简明手册pdf版](http://download.csdn.net/detail/shendl/9343393)
