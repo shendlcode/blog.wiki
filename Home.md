@@ -10,3 +10,4 @@
 * [Git超级简明手册](https://github.com/shendl1978/blog/wiki/Git%E8%B6%85%E7%BA%A7%E7%AE%80%E6%98%8E%E6%89%8B%E5%86%8C)
 * [构建自己的debian软件包仓库](https://github.com/shendl1978/blog/wiki/%E6%9E%84%E5%BB%BA%E8%87%AA%E5%B7%B1%E7%9A%84debian%E8%BD%AF%E4%BB%B6%E5%8C%85%E4%BB%93%E5%BA%93)
 * [用Redis轻松实现秒杀系统](https://github.com/shendl1978/blog/wiki/%E7%94%A8Redis%E8%BD%BB%E6%9D%BE%E5%AE%9E%E7%8E%B0%E7%A7%92%E6%9D%80%E7%B3%BB%E7%BB%9F)
+* [Excel的数据类型转换方法](https://github.com/shendl1978/blog/wiki/Excel%E7%9A%84%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B%E8%BD%AC%E6%8D%A2%E6%96%B9%E6%B3%95)
