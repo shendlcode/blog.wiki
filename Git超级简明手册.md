@@ -91,6 +91,7 @@ gitlab拥有和github一样的完备功能。包括，查看提交，下载文�
 除了使用gitlab站点假设git服务器外，还可以把它用作文件、照片、录像等的共享站点。wiki站点。也可以把issue功能用作论坛。基本上可以满足你的所有常用信息共享和交流的需要。限制你的只有你的想象力:)
 在gitlab上部署项目很简单。
 
+
 ### 在gitlab上新建一个git项目：
 ![](https://raw.githubusercontent.com/shendl1978/blog/gh-pages/wiki/b.png)
 	提交请求后，就会告诉你接下来怎么办。
@@ -170,7 +171,7 @@ git remote add origin http://gitlab.XXX.cn:80/shendl/test1.git
 ## 从git项目得到纯代码
 我们要分发git项目的代码时，不希望把git文件也一起发出去。这时可以使用如下命令：
 
-`git archive master --prefix='project/' | gzip > `git describe master`.tar.gz`
+`git archive master --prefix='project/' | gzip > \`git describe master\`.tar.gz`
 
 master可以改成其他分支名。
 
@@ -367,4 +368,7 @@ gitPullSubdir.py  -i  XXX  遍历拉取指定目录下所有子目录的git项�
 
 
 
-PS:本文pdf版本，可以在如下地址下载：[Git超级简明手册pdf版](http://download.csdn.net/detail/shendl/9343393)
+PS:
+1,本文pdf版本，可以在如下地址下载：[Git超级简明手册pdf版](http://download.csdn.net/detail/shendl/9343393)
+2,gitlab的git项目，实际存储在
+/var/opt/gitlab/git-data/repositories/
