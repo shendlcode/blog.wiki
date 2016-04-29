@@ -169,7 +169,9 @@ http方式：
 git remote add origin http://gitlab.XXX.cn:80/shendl/test1.git
 ## 从git项目得到纯代码
 我们要分发git项目的代码时，不希望把git文件也一起发出去。这时可以使用如下命令：
-git archive master --prefix='project/' | gzip > `git describe master`.tar.gz
+
+`git archive master --prefix='project/' | gzip > `git describe master`.tar.gz`
+
 master可以改成其他分支名。
 
 ## 生成用于部署服务器的纯git项目
