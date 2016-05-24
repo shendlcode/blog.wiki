@@ -196,6 +196,12 @@ git add ./
 git commit -m "first commit"
 git commit -a  会弹出一个编辑器，让你编写注释
 
+## 修改最近一次提交的注释
+    有时编写注释时漏写了改变的事项和目的，需要修改已提交的注释。    
+git commit --amend
+    非最近一次提交的注释是无法修改的。
+   
+
 ## 提交本地改变到git远程服务器上
 git push -u origin master
 origin是远程git服务器默认名。master是本地git的默认分支名。
@@ -318,6 +324,15 @@ git reset 1bb71333ca72f99158c7f1ea805fa70abc9416a7
 再次git log，可以该提交后的log都没了。
 被删除的内容，实际上被扔在了git stash中。
 可以使用git stash pop命令，把删除的内容恢复回来。
+
+## 某个文件回复到某次提交
+查看某个文件的修改历史
+git log -p  文件名
+该文件回到某个版本
+git reset 1bb71333ca72f99158c7f1ea805fa70abc9416a7  文件名
+切换到该版本文件
+git checkout 1bb71333ca72f99158c7f1ea805fa70abc9416a7  文件名
+git commit -a 提交代码和注释
 
 ## 重命名文件
 git mv old new
