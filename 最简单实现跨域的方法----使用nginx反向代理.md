@@ -2,15 +2,21 @@
 
 
 
-         跨域，指的是浏览器不能执行其他网站的脚本。它是由浏览器的同源策略造成的，是浏览器对javascript施加的安全限制。
+        跨域，指的是浏览器不能执行其他网站的脚本。它是由浏览器的同源策略造成的，是浏览器对javascript施加的安全限制。
 
         所谓同源是指，域名，协议，端口相同。浏览器执行javascript脚本时，会检查这个脚本属于那个页面，如果不是同源页面，就不会被执行。
 
-同源策略的目的，是防止黑客做一些做奸犯科的勾当。比如说，如果一个银行的一个应用允许用户上传网页，如果没有同源策略，黑客可以编写一个登陆表单提交到自己的服务器上，得到一个看上去相当高大上的页面。黑客把这个页面通过邮件等发给用户，用户误认为这是某银行的主网页进行登陆，就会泄露自己的用户数据。而因为浏览器的同源策略，黑客无法收到表单数据。
+同源策略的目的，是防止黑客做一些做奸犯科的勾当。比如说，如果一个银行的一个应用允许用户上传网页，如果没有同源策略，黑客可以编写一个登陆表
+
+单提交到自己的服务器上，得到一个看上去相当高大上的页面。黑客把这个页面通过邮件等发给用户，用户误认为这是某银行的主网页进行登陆，就会泄露
+
+自己的用户数据。而因为浏览器的同源策略，黑客无法收到表单数据。
 
 
 
-       现在随着RESTFUL的流行，很多应用提供http/https接口的API，通过xml/json格式对外提供服务，实现开放架构。如，微博、微信、天气预报、openstack等网站和应用都提供restful接口。   
+       现在随着RESTFUL的流行，很多应用提供http/https接口的API，通过xml/json格式对外提供服务，实现开放架构。如，微博、微信、天气预
+
+报、openstack等网站和应用都提供restful接口。   
 
       Web应用也在向单页面方向发展。
 
@@ -48,7 +54,9 @@ jquery也有封装。
 
 但据说IE有一些版本不识别这个http头。
 
-4，服务器代理。如，服务器写一个url的处理action。其参数是一个url。这个服务器会用参数拼凑一个url,用httpclient库去执行url，然后把读取的内容再输出到http客户端。
+4，服务器代理。如，服务器写一个url的处理action。其参数是一个url。这个服务器会用参数拼凑一个url,用httpclient库去执行url，然后把读取
+
+的内容再输出到http客户端。
 
 
 
@@ -56,13 +64,21 @@ jquery也有封装。
 
 
 
-      上面提到的这些跨域方法，都有一些问题。有的不能支持所有浏览器，有的需要修改javascript代码，有的需要重写服务器端代码。有的在session等场景下会有问题。
+      上面提到的这些跨域方法，都有一些问题。有的不能支持所有浏览器，有的需要修改javascript代码，有的需要重写服务器端代码。有的在
 
-     其实，用nginx反向代理实现跨域，是最简单的跨域方式。只需要修改nginx的配置即可解决跨域问题，支持所有浏览器，支持session，不需要修改任何代码，并且不会影响服务器性能。
+session等场景下会有问题。
+
+     其实，用nginx反向代理实现跨域，是最简单的跨域方式。只需要修改nginx的配置即可解决跨域问题，支持所有浏览器，支持session，不需要修
+
+改任何代码，并且不会影响服务器性能。
 
 
 
-     我们只需要配置nginx，在一个服务器上配置多个前缀来转发http/https请求到多个真实的服务器即可。这样，这个服务器上所有url都是相同的域名、协议和端口。因此，对于浏览器来说，这些url都是同源的，没有跨域限制。而实际上，这些url实际上由物理服务器提供服务。这些服务器内的javascript可以跨域调用所有这些服务器上的url。
+     我们只需要配置nginx，在一个服务器上配置多个前缀来转发http/https请求到多个真实的服务器即可。这样，这个服务器上所有url都是相同的
+
+域名、协议和端口。因此，对于浏览器来说，这些url都是同源的，没有跨域限制。而实际上，这些url实际上由物理服务器提供服务。这些服务器内的
+
+javascript可以跨域调用所有这些服务器上的url。
 
 
      下面，给出一个nginx支持跨域的例子，进行具体说明。
@@ -110,25 +126,25 @@ function(result){
 
 server{
 
-listen8000;
+listen  8000;
 
-location/ {
+location / {
 
-includeuwsgi_params;
+include  uwsgi_params;
 
 
-uwsgi_passunix:/tmp/testFlask2.sock;
+uwsgi_pass  unix:/tmp/testFlask2.sock;
 
 }
 
-location/partners {
+location  /partners {
 
-rewrite^.+partners/?(.*)$ /$1 break;
+rewrite  ^.+partners/?(.*)$  /$1  break;
 
-includeuwsgi_params;
+include  uwsgi_params;
 
 
-uwsgi_passunix:/tmp/testFlask1.sock;
+uwsgi_pass  unix:/tmp/testFlask1.sock;
 
 }
 
@@ -149,14 +165,14 @@ uwsgi_passunix:/tmp/testFlask1.sock;
 
 如，
 
-location/sohu {
+location  /sohu {
 
-rewrite^.+sohu/?(.*)$ /$1 break;
+rewrite  ^.+sohu/?(.*)$  /$1  break;
 
-includeuwsgi_params;
+include  uwsgi_params;
 
 
-proxy_passhttp://www.sohu.com/;
+proxy_pass  http://www.sohu.com/;
 
 }
 
